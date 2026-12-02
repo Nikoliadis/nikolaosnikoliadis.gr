@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nikolaos Nikoliadis · Python &amp; AI Engineer</title>
+  <meta name="description" content="Nikolaos Nikoliadis, Python &amp; AI Engineer in Athens, Greece. Backend development, LLMs and RAG. Projects, skills, experience and contact.">
+  <meta name="author" content="Nikolaos Nikoliadis">
+  <link rel="canonical" href="https://nikolaosnikoliadis.gr/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nikolaosnikoliadis.gr/">
+  <meta property="og:title" content="Nikolaos Nikoliadis · Python &amp; AI Engineer">
+  <meta property="og:description" content="Python &amp; AI Engineer (Backend, LLMs, RAG) in Athens, Greece. Production web apps with AI built in.">
+  <meta property="og:image" content="https://nikolaosnikoliadis.gr/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nikolaos Nikoliadis, Python &amp; AI Engineer">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="el_GR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply a saved theme before first paint to avoid a flash.
+    try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">nikoliadis<span class="brand-cursor" aria-hidden="true">_</span></a>
+      <nav class="site-nav" aria-label="Primary" data-i18n-aria="navLabel">
+        <ul>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="controls">
+        <button type="button" class="ctrl" id="lang-toggle" aria-label="EL: Αλλαγή γλώσσας στα Ελληνικά" lang="el">EL</button>
+        <button type="button" class="ctrl" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero container" id="top" aria-labelledby="hero-name">
+      <p class="status"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Open to junior Python / AI engineer roles</span></p>
+      <h1 id="hero-name">Nikolaos Nikoliadis</h1>
+      <p class="role" data-i18n="hero.role">Python &amp; AI Engineer <span class="muted">(Backend, LLMs, RAG)</span></p>
+      <p class="pitch" data-i18n="hero.pitch">I build production web apps in Python and integrate AI into real products: retrieval, tool calling, guardrails and the tests and evaluations that keep them honest.</p>
+      <p class="location"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="hero.location">Piraeus, Athens, Greece</span></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projects" data-i18n="hero.ctaProjects">View projects</a>
+        <a class="btn" href="/assets/Nikolaos_Nikoliadis_CV.pdf" download data-i18n="hero.ctaCv">Download CV</a>
+        <a class="btn btn-ghost" href="#contact" data-i18n="hero.ctaContact">Contact</a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section container" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <span class="section-num" aria-hidden="true">01</span>
+        <h2 id="about-title" data-i18n="about.title">About</h2>
+      </div>
+      <div class="about-grid">
+        <div class="prose">
+          <p data-i18n="about.p1">I'm a Python developer who builds production web apps and integrates AI into real products, from RAG pipelines to LLM features that are tested, evaluated and guarded.</p>
+          <p data-i18n="about.p2">I hold a BSc in Computer Science (Application Development) from the University of Greater Manchester with First Class honours (75/100), plus IBM's Machine Learning with Python certificate. Alongside my studies, I spent three years at IntelliSolutions working on KYC and compliance for Eurobank and Piraeus Bank.</p>
+        </div>
+        <dl class="facts">
+          <div>
+            <dt data-i18n="about.factLocation">Based in</dt>
+            <dd data-i18n="hero.location">Piraeus, Athens, Greece</dd>
+          </div>
+          <div>
+            <dt data-i18n="about.factFocus">Focus</dt>
+            <dd data-i18n="about.factFocusVal">Python backends, LLMs, RAG</dd>
+          </div>
+          <div>
+            <dt data-i18n="about.factLanguages">Languages</dt>
+            <dd data-i18n="about.factLanguagesVal">Greek (native), English (C2)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section container" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <span class="section-num" aria-hidden="true">02</span>
+        <h2 id="projects-title" data-i18n="projects.title">Featured projects</h2>
+      </div>
+      <ul class="cards">
+        <li class="card card-featured">
+          <article aria-labelledby="p1-title">
+            <div class="card-top">
+              <h3 id="p1-title">FocusBuddy</h3>
+              <span class="badge" data-i18n="projects.p1.badge">BSc thesis</span>
+            </div>
+            <p data-i18n="projects.p1.desc">AI study assistant in production. RAG over a knowledge base (sentence-transformers, pgvector), tool calling into users' own data, and guardrails that refuse instead of inventing answers. An evaluation pipeline measures retrieval and answers (precision@k, recall@k, MRR, nDCG, LLM-as-judge), and ML models are served via FastAPI.</p>
+            <p class="metrics" data-i18n="projects.p1.metrics">543 pytest tests · GitHub Actions CI · Docker</p>
+            <ul class="tags">
+              <li>Python</li><li>Flask</li><li>FastAPI</li><li>PostgreSQL</li><li>pgvector</li><li>LLM</li><li>RAG</li><li>Docker</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://thefocusbuddy.org" rel="noopener"><span data-i18n="projects.live">Live site</span><span class="sr-only"> FocusBuddy</span> <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/Nikoliadis/Focus-Buddy" rel="noopener"><span data-i18n="projects.code">Code</span><span class="sr-only"> FocusBuddy</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="card">
+          <article aria-labelledby="p2-title">
+            <div class="card-top">
+              <h3 id="p2-title">CoreSync-AI</h3>
+              <span class="badge badge-wip" data-i18n="projects.p2.badge">In progress</span>
+            </div>
+            <p data-i18n="projects.p2.desc">AI fitness coach platform. A Clean Architecture Python backend with 124 REST endpoints, RAG over pgvector, and background work on Celery and Redis.</p>
+            <p class="metrics" data-i18n="projects.p2.metrics">124 endpoints · 1,000+ tests</p>
+            <ul class="tags">
+              <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Celery</li><li>Redis</li><li>Next.js</li><li>React Native</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://github.com/Nikoliadis/CoreSync-AI" rel="noopener"><span data-i18n="projects.code">Code</span><span class="sr-only"> CoreSync-AI</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="card">
+          <article aria-labelledby="p3-title">
+            <div class="card-top">
+              <h3 id="p3-title" data-i18n="projects.p3.title">Educational website for a teacher</h3>
+            </div>
+            <p data-i18n="projects.p3.desc">Production Django site, audited against OWASP Top 10 / ASVS Level 2. Raised the security score from 62 to 88/100 with Argon2id, CSP, rate limiting and secure uploads.</p>
+            <p class="metrics" data-i18n="projects.p3.metrics">Security 62 → 88/100 · 109 tests</p>
+            <ul class="tags">
+              <li>Python</li><li>Django</li><li>Nginx</li><li>Gunicorn</li><li>Linux</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://nikoskaragiaourisnmeng.gr" rel="noopener"><span data-i18n="projects.live">Live site</span><span class="sr-only"> nikoskaragiaourisnmeng.gr</span> <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/Nikoliadis/nikoskaragiaourisnmeng-site" rel="noopener"><span data-i18n="projects.code">Code</span><span class="sr-only"> nikoskaragiaourisnmeng.gr</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="card">
+          <article aria-labelledby="p4-title">
+            <div class="card-top">
+              <h3 id="p4-title" data-i18n="projects.p4.title">Call Center Shift Scheduler</h3>
+            </div>
+            <p data-i18n="projects.p4.desc">Replaced a manual Excel roster for about 50 agents at my workplace and is used every week. Excel import/export and automatic rule checks. The public repo is a demo with fake data.</p>
+            <p class="metrics" data-i18n="projects.p4.metrics">~50 agents · ~600 tests · used weekly</p>
+            <ul class="tags">
+              <li>Node.js</li><li>Express</li><li>MySQL</li><li>ExcelJS</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://github.com/Nikoliadis/shift-scheduler-demo" rel="noopener"><span data-i18n="projects.code">Code</span><span class="sr-only"> Shift Scheduler</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <p class="more"><a href="https://github.com/Nikoliadis" rel="noopener" data-i18n="projects.more">More on GitHub</a></p>
+    </section>
+
+    <!-- Skills -->
+    <section class="section container" id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <span class="section-num" aria-hidden="true">03</span>
+        <h2 id="skills-title" data-i18n="skills.title">Skills</h2>
+      </div>
+      <dl class="skills">
+        <div>
+          <dt>Backend</dt>
+          <dd>Python, FastAPI, Flask, Django, REST APIs</dd>
+        </div>
+        <div>
+          <dt>AI / LLMs</dt>
+          <dd>LLM APIs, RAG, embeddings, pgvector, evaluations</dd>
+        </div>
+        <div>
+          <dt data-i18n="skills.ml">ML &amp; data</dt>
+          <dd>scikit-learn, PyTorch, pandas, NumPy</dd>
+        </div>
+        <div>
+          <dt data-i18n="skills.db">Databases</dt>
+          <dd>PostgreSQL, MySQL, Redis, SQL</dd>
+        </div>
+        <div>
+          <dt data-i18n="skills.ops">DevOps &amp; testing</dt>
+          <dd>Docker, GitHub Actions, pytest, Linux (Ubuntu), Nginx</dd>
+        </div>
+        <div>
+          <dt data-i18n="skills.other">Also</dt>
+          <dd>JavaScript / TypeScript, Java</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Experience & Education -->
+    <section class="section container" id="experience" aria-labelledby="experience-title">
+      <div class="section-head">
+        <span class="section-num" aria-hidden="true">04</span>
+        <h2 id="experience-title" data-i18n="exp.title">Experience &amp; Education</h2>
+      </div>
+      <ol class="timeline">
+        <li>
+          <p class="when" data-i18n="exp.job.when">3 years</p>
+          <div>
+            <h3>IntelliSolutions</h3>
+            <p data-i18n="exp.job.desc">KYC and compliance for Eurobank and Piraeus Bank, alongside my studies.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2023 – 2026</p>
+          <div>
+            <h3 data-i18n="exp.bsc.title">BSc Computer Science (Application Development)</h3>
+            <p data-i18n="exp.bsc.desc">University of Greater Manchester · First Class (75/100)</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2026</p>
+          <div>
+            <h3>Machine Learning with Python</h3>
+            <p data-i18n="exp.ibm.desc">IBM · Certificate</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Contact -->
+    <section class="section container" id="contact" aria-labelledby="contact-title">
+      <div class="section-head">
+        <span class="section-num" aria-hidden="true">05</span>
+        <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
+      </div>
+      <p class="contact-lead" data-i18n="contact.lead">I'm looking for junior Python / AI engineer roles. Email is the best way to reach me.</p>
+      <a class="email" href="mailto:nnikoliadisgithub@gmail.com">nnikoliadisgithub@gmail.com</a>
+      <ul class="contact-links">
+        <li><a href="https://www.linkedin.com/in/nikolas-nikoliadis" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/Nikoliadis" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+        <li><a href="/assets/Nikolaos_Nikoliadis_CV.pdf" download data-i18n="contact.cv">CV (PDF)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Nikolaos Nikoliadis</p>
+      <p data-i18n="footer.note">Plain HTML, CSS and a little JavaScript. No trackers.</p>
+    </div>
+  </footer>
+</body>
+</html>
