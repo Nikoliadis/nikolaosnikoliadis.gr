@@ -213,6 +213,39 @@ main:focus { outline: none; }
   padding-bottom: clamp(1.5rem, 5vw, 3rem);
 }
 
+/* Decorative Python snippet behind the hero (wide screens only).
+   Drawn as SVG so it stays a graphic, not readable page text. */
+.hero { position: relative; }
+.hero > :not(.hero-code) { position: relative; }
+.hero-code { display: none; }
+
+@media (min-width: 64rem) {
+  .hero-code {
+    display: block;
+    position: absolute;
+    top: clamp(3.5rem, 12vw, 7.5rem);
+    right: var(--gutter);
+    overflow: visible;
+    font-family: var(--font-mono);
+    font-size: 12.8px;
+    font-variant-ligatures: none;
+    fill: var(--muted);
+    opacity: 0.6;
+    pointer-events: none;
+    user-select: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+  }
+  .hero-code text { white-space: pre; }
+  /* Keep the text column clear of the snippet. */
+  .hero .pitch { max-width: 34rem; }
+  .hero-code .n { fill: var(--border-strong); }
+  .hero-code .k { fill: var(--accent); }
+  .hero-code .f { fill: var(--text); }
+  .hero-code .s { fill: var(--text); fill-opacity: 0.75; }
+  .hero-code .c { font-style: italic; }
+}
+
 .status {
   display: inline-flex;
   align-items: center;
@@ -562,8 +595,90 @@ main:focus { outline: none; }
   .card:hover { transform: none; }
 }
 
+/* ---------- Effects (small, functional, off for reduced motion) ---------- */
+
+/* Active section in the nav */
+.site-nav a { position: relative; }
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0.625rem;
+  right: 0.625rem;
+  bottom: 0.2rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+.site-nav a[aria-current] { color: var(--text); }
+.site-nav a[aria-current]::after { transform: scaleX(1); }
+
+/* Arrow nudge on outbound links */
+.card-links a [aria-hidden="true"],
+.contact-links a [aria-hidden="true"] {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+.card-links a:hover [aria-hidden="true"],
+.contact-links a:hover [aria-hidden="true"] { transform: translate(2px, -2px); }
+
+/* Email: faint rule, accent underline grows on hover */
+.email {
+  text-decoration: none;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat,
+    linear-gradient(var(--border-strong), var(--border-strong)) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.3s ease;
+}
+.email:hover { background-size: 100% 2px, 100% 1px; }
+
+/* Buttons press */
+.btn { transition: border-color 0.15s, background-color 0.15s, color 0.15s, transform 0.1s; }
+.btn:active { transform: translateY(1px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cursor blinks a few times, then stays solid */
+  .brand-cursor { animation: blink 1.1s steps(1) 0.6s 6; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Hero snippet prints line by line */
+  @media (min-width: 64rem) {
+    .hero-code { animation: print-lines 1.1s steps(18, end) 0.25s both; }
+  }
+  @keyframes print-lines {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+
+  /* Reveal on scroll (class added by main.js, below the fold only) */
+  .js .reveal {
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+      opacity 0.6s ease var(--d, 0ms),
+      translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+  }
+  .js .card.reveal {
+    transition:
+      border-color 0.15s, transform 0.15s,
+      opacity 0.6s ease var(--d, 0ms),
+      translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+  }
+  .js .reveal.in { opacity: 1; translate: none; }
+
+  /* Section rule draws in */
+  .js .section-head.reveal::after {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
+  }
+  .js .section-head.reveal.in::after { transform: none; }
+}
+
 /* ---------- Print ---------- */
 @media print {
+  .reveal { opacity: 1 !important; translate: none !important; }
   .site-header, .skip-link, .actions, .controls { display: none; }
   body { background: #fff; color: #000; }
   .card { break-inside: avoid; }

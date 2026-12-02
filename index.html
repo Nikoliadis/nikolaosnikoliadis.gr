@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="style.css">
   <script>
     // Apply a saved theme before first paint to avoid a flash.
+    document.documentElement.classList.add("js");
     try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
   </script>
   <script src="main.js" defer></script>
@@ -60,6 +61,39 @@
   <main id="main" tabindex="-1">
     <!-- Hero -->
     <section class="hero container" id="top" aria-labelledby="hero-name">
+      <svg class="hero-code" aria-hidden="true" focusable="false" width="360" height="404" viewBox="0 0 360 404">
+        <text class="n" x="24" y="22" text-anchor="end">1</text>
+        <text x="44" y="22"><tspan class="c"># about.py</tspan></text>
+        <text class="n" x="24" y="44" text-anchor="end">2</text>
+        <text x="44" y="44"><tspan class="k">from</tspan> dataclasses <tspan class="k">import</tspan> dataclass</text>
+        <text class="n" x="24" y="66" text-anchor="end">3</text>
+        <text class="n" x="24" y="88" text-anchor="end">4</text>
+        <text class="n" x="24" y="110" text-anchor="end">5</text>
+        <text x="44" y="110"><tspan class="k">@dataclass</tspan></text>
+        <text class="n" x="24" y="132" text-anchor="end">6</text>
+        <text x="44" y="132"><tspan class="k">class</tspan> <tspan class="f">Engineer</tspan>:</text>
+        <text class="n" x="24" y="154" text-anchor="end">7</text>
+        <text x="44" y="154">    name: str = <tspan class="s">"Nikolaos Nikoliadis"</tspan></text>
+        <text class="n" x="24" y="176" text-anchor="end">8</text>
+        <text x="44" y="176">    role: str = <tspan class="s">"Python &amp; AI Engineer"</tspan></text>
+        <text class="n" x="24" y="198" text-anchor="end">9</text>
+        <text x="44" y="198">    base: str = <tspan class="s">"Piraeus, Athens"</tspan></text>
+        <text class="n" x="24" y="220" text-anchor="end">10</text>
+        <text x="44" y="220">    stack: tuple = (<tspan class="s">"FastAPI"</tspan>, <tspan class="s">"Django"</tspan>,</text>
+        <text class="n" x="24" y="242" text-anchor="end">11</text>
+        <text x="44" y="242">                    <tspan class="s">"pgvector"</tspan>, <tspan class="s">"RAG"</tspan>)</text>
+        <text class="n" x="24" y="264" text-anchor="end">12</text>
+        <text x="44" y="264">    open_to_work: bool = <tspan class="k">True</tspan></text>
+        <text class="n" x="24" y="286" text-anchor="end">13</text>
+        <text class="n" x="24" y="308" text-anchor="end">14</text>
+        <text x="44" y="308">    <tspan class="k">def</tspan> <tspan class="f">ship</tspan>(self, idea: str) -&gt; str:</text>
+        <text class="n" x="24" y="330" text-anchor="end">15</text>
+        <text x="44" y="330">        <tspan class="k">return</tspan> <tspan class="s">f"{idea}: tested, in prod"</tspan></text>
+        <text class="n" x="24" y="352" text-anchor="end">16</text>
+        <text class="n" x="24" y="374" text-anchor="end">17</text>
+        <text class="n" x="24" y="396" text-anchor="end">18</text>
+        <text x="44" y="396">me = Engineer()</text>
+        </svg>
       <p class="status"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Open to junior Python / AI engineer roles</span></p>
       <h1 id="hero-name">Nikolaos Nikoliadis</h1>
       <p class="role" data-i18n="hero.role">Python &amp; AI Engineer <span class="muted">(Backend, LLMs, RAG)</span></p>

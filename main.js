@@ -175,4 +175,49 @@
   var saved = load("lang");
   if (saved === "el") applyLang("el");
   else updateThemeLabel();
+
+  /* ---------- Effects ---------- */
+  var hasIO = "IntersectionObserver" in window;
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Reveal on scroll. Only elements that start below the fold get hidden,
+  // so nothing already on screen flashes, and without JS everything shows.
+  if (hasIO && !reduced) {
+    ["section .section-head", ".about-grid", ".more", ".contact-lead", ".email", ".contact-links"]
+      .forEach(function (sel) { prepare(document.querySelectorAll(sel), false); });
+    [".cards > li", ".skills > div", ".timeline > li"]
+      .forEach(function (sel) { prepare(document.querySelectorAll(sel), true); });
+  }
+
+  var revealer;
+  function prepare(nodes, stagger) {
+    nodes.forEach(function (n, i) {
+      if (n.getBoundingClientRect().top < window.innerHeight) return;
+      if (stagger) n.style.setProperty("--d", Math.min(i, 5) * 70 + "ms");
+      n.classList.add("reveal");
+      if (!revealer) {
+        revealer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("in"); revealer.unobserve(e.target); }
+          });
+        }, { rootMargin: "0px 0px -8% 0px" });
+      }
+      revealer.observe(n);
+    });
+  }
+
+  // Highlight the nav link of the section currently in view.
+  var navLinks = document.querySelectorAll(".site-nav a[href^='#']");
+  if (hasIO && navLinks.length) {
+    var setCurrent = function (id) {
+      navLinks.forEach(function (a) {
+        if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    };
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) setCurrent(e.target.id); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main section[id]").forEach(function (s) { spy.observe(s); });
+  }
 })();
